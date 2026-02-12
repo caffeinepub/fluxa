@@ -1,0 +1,57 @@
+{
+  "kind": "build_request",
+  "title": "Fix and surface Admin navigation option for admin users",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Ensure the Admin navigation option becomes visible for authenticated admin users without requiring a hard refresh, including after an admin role is assigned to a Principal.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "admin option add"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When an authenticated user is an admin, the top navigation shows an \"Admin\" link (desktop) and an \"Admin\" item in the mobile menu.",
+        "When an authenticated user is an admin, the user dropdown includes an \"Admin Dashboard\" item.",
+        "After using the Admin → Manage Admin Access screen to assign the Admin role to a Principal, the affected session (when logged in as that Principal) updates to show the Admin navigation option after a normal reload/sign-in flow (no manual cache clearing required).",
+        "React Query invalidation/refetch for the admin status query works reliably (i.e., invalidation matches the actual query keys used by the admin status query)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Review and correct the admin-status React Query cache keying and invalidation so that changes to admin role assignment propagate correctly throughout the UI (especially the header) for the currently logged-in Principal.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "admin option add"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The query key used to fetch admin status and the invalidation performed after assigning roles are compatible (either by using the same full key or by invalidating by key prefix).",
+        "The header’s Admin link visibility reflects the latest admin status for the current identity after role assignment and subsequent navigation.",
+        "No user-facing text is added in any language other than English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (Shadcn components are read-only).",
+    "Do not edit immutable paths listed in SYSTEM_CONTEXT (compose around them instead).",
+    "Backend must remain a single-actor Motoko canister; only add a migration file if existing stable state must change."
+  ],
+  "nonGoals": [
+    "Adding new admin features beyond making the existing Admin navigation option reliably visible for admin users.",
+    "Changing the Internet Identity authentication flow beyond what is needed to correctly reflect admin status in the UI."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

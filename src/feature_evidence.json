@@ -1,0 +1,47 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-ensure-the-admin-navigation-option-becomes-visible-for-authenticated-admin-users-without-requiring-a-hard-refresh-including-after-an-admin-role-is-assigned-to-a-principal",
+      "featureTitle": "Ensure the Admin navigation option becomes visible for authenticated admin users without requiring a hard refresh, including after an admin role is assigned to a Principal.",
+      "files": [
+        "frontend/src/hooks/admin/useAdminMutations.ts",
+        "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+        "frontend/src/hooks/useAuth.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-review-and-correct-the-admin-status-react-query-cache-keying-and-invalidation-so-that-changes-to-admin-role-assignment-propagate-correctly-throughout-the-ui-especially-the-header-for-the-currently-logged-in-principal",
+      "featureTitle": "Review and correct the admin-status React Query cache keying and invalidation so that changes to admin role assignment propagate correctly throughout the UI (especially the header) for the currently logged-in Principal.",
+      "files": [
+        "frontend/src/hooks/admin/useAdminMutations.ts",
+        "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+        "frontend/src/hooks/useAuth.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix admin navigation visibility via consistent admin-status query keying",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Make Admin navigation items reactively appear for authenticated admin users by ensuring admin status is fetched/refetched reliably after role changes and normal reload/sign-in.",
+      "acceptanceCriteria": [
+        "When an authenticated user is an admin, the top navigation shows an \"Admin\" link (desktop) and an \"Admin\" item in the mobile menu.",
+        "When an authenticated user is an admin, the user dropdown includes an \"Admin Dashboard\" item.",
+        "After using the Admin → Manage Admin Access screen to assign the Admin role to a Principal, the affected session (when logged in as that Principal) updates to show the Admin navigation option after a normal reload/sign-in flow (no manual cache clearing required).",
+        "React Query invalidation/refetch for the admin status query works reliably (i.e., invalidation matches the actual query keys used by the admin status query)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+          "operation": "create",
+          "description": "Create a shared React Query key factory for admin-status (e.g., a stable key prefix plus optional principal) so all admin-status reads/invalidations use the same keying. Use the authorization component’s admin-status capability exposed via the backend actor (isCallerAdmin) to drive the UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "modify",
+          "description": "Refactor the isAdmin query to use the shared admin-status query key helper, and configure refetch behavior to reliably reflect role changes after navigation/reload/sign-in (while keeping user-facing text in English only). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/admin/useAdminMutations.ts",
+          "operation": "modify",
+          "description": "Update the assign-role mutation success handling to invalidate and refetch the shared admin-status query key (by key prefix or exact full key) so the header/admin UI updates without a hard refresh. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Confirm header rendering for Admin link, mobile Admin item, and user dropdown Admin Dashboard item is purely driven by the updated useAuth isAdmin state (no additional UI copy changes). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Correct admin-status React Query cache keying and invalidation so role assignment propagation is consistent across the app (especially the header) for the current identity.",
+      "acceptanceCriteria": [
+        "The query key used to fetch admin status and the invalidation performed after assigning roles are compatible (either by using the same full key or by invalidating by key prefix).",
+        "The header’s Admin link visibility reflects the latest admin status for the current identity after role assignment and subsequent navigation.",
+        "No user-facing text is added in any language other than English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+          "operation": "create",
+          "description": "Centralize the admin-status query key definition (prefix + principal scoping) to eliminate mismatches between fetch keys and invalidation keys used after role assignment. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "modify",
+          "description": "Adopt the centralized admin-status query key and ensure the query is identity-scoped in a consistent way so cache entries don’t collide across principals. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/admin/useAdminMutations.ts",
+          "operation": "modify",
+          "description": "Switch invalidation to use the centralized admin-status query key (and ensure invalidation strategy matches TanStack Query behavior, e.g., invalidate by key prefix for all identities or the current identity as appropriate). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Fluxa: a niche OTT platform for high-quality animation with cross-platform apps (web/mobile/TV), user authentication, content discovery, continue-watching, an admin dashboard, and a full video ingestion/transcoding pipeline supporting up to 10GB uploads with adaptive streaming and CDN delivery.",
+  "architectural_notes": [
+    "Plan for 10GB video ingestion with multipart/chunked uploads and resumability.",
+    "Use adaptive bitrate streaming (HLS/DASH) with an encoding ladder optimized for animation fidelity.",
+    "Design a CDN-based global delivery strategy for playback.",
+    "Model data for users, video metadata, and playback progress (continue watching).",
+    "Add an upload UI flow (likely admin-only) that initiates multipart/resumable uploads and surfaces progress/error/retry for up to 10GB files."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-fluxa-branding-and-apply-a-coherent-visual-theme-across-the-app-colors-typography-spacing-and-layout-that-fits-a-premium-animation-focused-ott-product-ensure-all-user-facing-text-is-in-english-and-the-app-name-fluxa-appears-in-the-header-and-page-titles",
+      "title": "Create Fluxa branding and apply a coherent visual theme across the app (colors, typography, spacing, and layout) that fits a premium animation-focused OTT product; ensure all user-facing text is in English and the app name “Fluxa” appears in the header and page titles.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-sign-out-and-a-simple-account-area-showing-the-user-s-principal-gate-admin-only-screens-behind-an-admin-check",
+      "title": "Implement Internet Identity sign-in/sign-out and a simple account area showing the user’s Principal; gate admin-only screens behind an admin check.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-content-discovery-ux-a-home-browse-page-with-category-sections-a-categories-page-and-a-search-page-that-searches-videos-by-title-and-tags-include-video-cards-with-poster-title-and-link-to-a-video-detail-page",
+      "title": "Build content discovery UX: a Home/Browse page with category sections, a Categories page, and a Search page that searches videos by title and tags; include video cards with poster + title and link to a video detail page.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-video-playback-and-continue-watching-store-per-user-playback-progress-video-id-last-position-seconds-updated-timestamp-in-the-backend-update-progress-periodically-during-playback-and-resume-from-last-position-when-the-user-returns",
+      "title": "Implement video playback and “Continue Watching”: store per-user playback progress (video id, last position seconds, updated timestamp) in the backend; update progress periodically during playback and resume from last position when the user returns.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-dashboard-for-catalog-management-list-videos-create-edit-delete-video-metadata-manage-categories-and-mark-specific-principals-as-admins-admin-only",
+      "title": "Create an Admin Dashboard for catalog management: list videos, create/edit/delete video metadata, manage categories, and mark specific Principals as admins (admin-only).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-video-infrastructure-placeholder-integration-model-treat-streams-as-externally-hosted-hls-dash-urls-stored-in-fluxa-metadata-in-the-player-support-hls-playback-via-a-robust-approach-native-hls-where-supported-fallback-to-an-hls-js-library-where-needed",
+      "title": "Provide a “Video Infrastructure” placeholder integration model: treat streams as externally hosted HLS/DASH URLs stored in Fluxa metadata; in the player, support HLS playback via a robust approach (native HLS where supported, fallback to an HLS JS library where needed).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-product-documentation-pages-inside-the-app-or-a-dedicated-page-describing-the-intended-pro-level-pipeline-multipart-upload-transcoding-laddering-for-animation-packaging-hls-dash-cdn-explicitly-noting-which-parts-are-out-of-scope-for-the-on-chain-canister-and-must-be-handled-by-external-infrastructure",
+      "title": "Add basic product documentation pages inside the app (or a dedicated page) describing the intended pro-level pipeline (multipart upload, transcoding laddering for animation, packaging HLS/DASH, CDN), explicitly noting which parts are out of scope for the on-chain canister and must be handled by external infrastructure.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-facing-upload-video-option-in-the-admin-videos-area-that-lets-an-admin-select-a-local-video-file-and-validates-that-the-selected-file-size-is-up-to-10gb",
+      "title": "Add an admin-facing \"Upload Video\" option in the Admin Videos area that lets an admin select a local video file and validates that the selected file size is up to 10GB.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-client-side-multipart-chunked-upload-ui-flow-suitable-for-very-large-files-up-to-10gb-that-uploads-directly-to-an-external-storage-upload-endpoint-not-to-the-internet-computer-canister-if-no-external-upload-endpoint-is-configured-show-an-english-not-configured-state-with-clear-instructions-and-do-not-attempt-to-upload",
+      "title": "Implement a client-side, multipart/chunked upload UI flow suitable for very large files (up to 10GB) that uploads directly to an external storage/upload endpoint (not to the Internet Computer canister). If no external upload endpoint is configured, show an English \"Not configured\" state with clear instructions and do not attempt to upload.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-a-successful-upload-or-when-upload-is-skipped-not-configured-provide-an-admin-workflow-to-populate-fluxa-video-metadata-using-the-existing-create-edit-video-form-including-setting-the-externally-hosted-playback-url-and-poster-url-if-available",
+      "title": "After a successful upload (or when upload is skipped/not configured), provide an admin workflow to populate Fluxa video metadata using the existing create/edit video form, including setting the externally-hosted playback URL (and poster URL if available).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-in-app-video-infrastructure-documentation-page-to-reference-the-new-upload-video-admin-option-and-reiterate-in-english-that-10gb-uploads-require-external-infrastructure-and-direct-to-storage-uploads",
+      "title": "Update the in-app Video Infrastructure Documentation page to reference the new \"Upload Video\" admin option and reiterate (in English) that 10GB uploads require external infrastructure and direct-to-storage uploads.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-admin-navigation-option-becomes-visible-for-authenticated-admin-users-without-requiring-a-hard-refresh-including-after-an-admin-role-is-assigned-to-a-principal",
+      "title": "Ensure the Admin navigation option becomes visible for authenticated admin users without requiring a hard refresh, including after an admin role is assigned to a Principal.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-review-and-correct-the-admin-status-react-query-cache-keying-and-invalidation-so-that-changes-to-admin-role-assignment-propagate-correctly-throughout-the-ui-especially-the-header-for-the-currently-logged-in-principal",
+      "title": "Review and correct the admin-status React Query cache keying and invalidation so that changes to admin role assignment propagate correctly throughout the UI (especially the header) for the currently logged-in Principal.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Cross-platform client apps for Fluxa (web/mobile/TV) using a modern stack (e.g., Next.js + React Native/Flutter)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "User authentication and account management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Content discovery: categories/browse and search",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Continue Watching / playback progress tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Admin dashboard for video and catalog management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Large video upload support (up to 10GB), including multipart/chunked uploads and resiliency",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Video processing pipeline: storage + transcoding/packaging to adaptive bitrate HLS/DASH (FFmpeg/AWS Elemental) with bitrate laddering tuned for animation fidelity",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "CDN strategy for global, buffer-free playback of heavy animation streams",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Scalable database schema for users, video metadata, and playback progress",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Fluxa branding: create/provide a logo",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Create backend data models and APIs for: categories/collections, video metadata (title, description, duration, poster URL, HLS/DASH playback URL(s), tags), and an admin role list; persist data in canister stable storage.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Add a user/admin-facing “Upload Video” option in the app UI that supports selecting and uploading videos up to 10GB (leveraging multipart/resumable upload).",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add an “Admin” option to the main app navigation (visible only to admin users) to access admin-only screens like Videos/Upload Video.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Fluxa",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

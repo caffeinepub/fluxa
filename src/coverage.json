@@ -1,0 +1,59 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T14:28:20.337Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-13",
+        "summary": "Ensure the Admin navigation option becomes visible for authenticated admin users without requiring a hard refresh, including after an admin role is assigned to a Principal.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+          "frontend/src/hooks/useAuth.ts",
+          "frontend/src/hooks/admin/useAdminMutations.ts",
+          "frontend/src/components/layout/AppHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+          "frontend/src/hooks/useAuth.ts",
+          "frontend/src/hooks/admin/useAdminMutations.ts"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Review and correct the admin-status React Query cache keying and invalidation so that changes to admin role assignment propagate correctly throughout the UI (especially the header) for the currently logged-in Principal.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+          "frontend/src/hooks/useAuth.ts",
+          "frontend/src/hooks/admin/useAdminMutations.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+          "frontend/src/hooks/useAuth.ts",
+          "frontend/src/hooks/admin/useAdminMutations.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/hooks/admin/useAdminMutations.ts",
+    "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+    "frontend/src/hooks/useAuth.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

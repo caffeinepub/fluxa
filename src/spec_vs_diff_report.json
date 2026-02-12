@@ -1,0 +1,36 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T14:28:20.334Z",
+  "summary": "Diff focuses on fixing React Query keying/invalidation for admin status by introducing a centralized query key factory and using it in both the admin-status query (useAuth) and the role-assignment mutation (useAssignRole). However, the diff does not show any changes to the header/mobile menu/user dropdown UI to actually surface the Admin navigation options, so UI visibility requirements are not evidenced as implemented in the provided changes.",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "When an authenticated user is an admin, the top navigation shows an \"Admin\" link (desktop) and an \"Admin\" item in the mobile menu; and the user dropdown includes an \"Admin Dashboard\" item.",
+      "reason": "No UI/header/menu components are modified in the diff; only hooks and query invalidation/keying logic are shown. The presence/visibility of Admin navigation elements cannot be confirmed from these changes.",
+      "evidence": [
+        "frontend-file-summaries.txt (mentions AppHeader.tsx exists but no diff content shows modifications)",
+        "frontend/src/hooks/useAuth.ts",
+        "frontend/src/hooks/admin/useAdminMutations.ts"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "After assigning the Admin role to a Principal via Admin → Manage Admin Access, the affected session updates to show the Admin navigation option after a normal reload/sign-in flow (no manual cache clearing required).",
+      "reason": "While query invalidation/refetch is updated, there is no evidence in the diff of the Admin → Manage Admin Access screen wiring, navigation refresh behavior, or any UI-level update behavior after reload/sign-in beyond the hook changes.",
+      "evidence": [
+        "frontend/src/hooks/admin/useAdminMutations.ts",
+        "frontend/src/hooks/useAuth.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/admin/useAdminMutations.ts",
+    "frontend/src/hooks/auth/adminStatusQueryKey.ts",
+    "frontend/src/hooks/useAuth.ts",
+    "project_state.json"
+  ]
+}
